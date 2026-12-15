@@ -1,0 +1,5 @@
+first line
+second line
+
+fourth line after an empty one
+last line without a newline

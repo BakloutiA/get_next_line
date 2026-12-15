@@ -5,20 +5,19 @@ static char	*read_and_stock(int fd, char *stash)
 	char	*buf;
 	ssize_t	bytes_read;
 
-	buf = malloc(BUFFER_SIZE + 1);
+	buf = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buf)
-		return (NULL);
+		return (free(stash), NULL);
 	bytes_read = 1;
 	while (!ft_strchr(stash, '\n') && bytes_read > 0)
 	{
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 		if (bytes_read < 0)
-		{
-			free(buf);
-			return (NULL);
-		}
+			return (free(buf), free(stash), NULL);
 		buf[bytes_read] = '\0';
 		stash = ft_strjoin(stash, buf);
+		if (!stash)
+			return (free(buf), NULL);
 	}
 	free(buf);
 	return (stash);
@@ -47,10 +46,7 @@ static char	*clean_stash(char *stash)
 	while (stash[i] && stash[i] != '\n')
 		i++;
 	if (!stash[i])
-	{
-		free(stash);
-		return (NULL);
-	}
+		return (free(stash), NULL);
 	new_stash = ft_substr(stash, i + 1, ft_strlen(stash) - i);
 	free(stash);
 	return (new_stash);
@@ -58,10 +54,10 @@ static char	*clean_stash(char *stash)
 
 char	*get_next_line(int fd)
 {
-	static char	*stash[1024];
+	static char	*stash[FD_MAX];
 	char		*line;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
+	if (fd < 0 || fd >= FD_MAX || BUFFER_SIZE <= 0)
 		return (NULL);
 	stash[fd] = read_and_stock(fd, stash[fd]);
 	if (!stash[fd])

@@ -8,9 +8,12 @@
 #  define BUFFER_SIZE 42
 # endif
 
+# ifndef FD_MAX
+#  define FD_MAX 1024
+# endif
+
 char	*get_next_line(int fd);
 
-/* utils */
 size_t	ft_strlen(char *s);
 char	*ft_strchr(char *s, int c);
 char	*ft_strjoin(char *s1, char *s2);

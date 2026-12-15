@@ -36,21 +36,17 @@ char	*ft_strjoin(char *s1, char *s2)
 	size_t	j;
 	char	*res;
 
-	if (!s1)
-	{
-		s1 = malloc(1);
-		if (!s1)
-			return (NULL);
-		s1[0] = '\0';
-	}
 	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
 	if (!res)
-		return (NULL);
-	i = -1;
-	j = 0;
-	while (s1[++i])
+		return (free(s1), NULL);
+	i = 0;
+	while (s1 && s1[i])
+	{
 		res[i] = s1[i];
-	while (s2[j])
+		i++;
+	}
+	j = 0;
+	while (s2 && s2[j])
 		res[i++] = s2[j++];
 	res[i] = '\0';
 	free(s1);
@@ -65,7 +61,7 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 	if (!s)
 		return (NULL);
 	if (start >= ft_strlen(s))
-		return (malloc(1));
+		len = 0;
 	res = malloc(len + 1);
 	if (!res)
 		return (NULL);
